@@ -2,6 +2,9 @@
 
 NEXUS is a local-first, keyboard-driven SaaS project management and team productivity workspace built with React, TypeScript, Tailwind CSS, Zustand, dnd-kit, and Recharts. Designed as a portfolio-grade application for engineering and product teams, NEXUS unifies project planning, issue tracking, drag-and-drop Kanban boards, inline-editable list tables, interactive calendars, global search, command palette navigation, and delivery analytics.
 
+- **Live Deployment (Vercel):** https://nexus-project-management-two.vercel.app
+- **Public Repository (GitHub):** https://github.com/flashvenkat/nexus-project-management
+
 ---
 
 ## Key Features
@@ -75,7 +78,7 @@ All persistence logic is isolated behind `StorageAdapter` in `src/lib/storage.ts
 
 ### Setup
 ```bash
-git clone https://github.com/<your-username>/nexus-project-management.git
+git clone https://github.com/flashvenkat/nexus-project-management.git
 cd nexus-project-management
 npm install
 ```
@@ -99,6 +102,15 @@ npm test
 # End-to-end Playwright suite (builds/previews automatically)
 npm run test:e2e
 ```
+
+---
+
+## Testing Results
+
+- **Production Build (`npm run build`):** Passed (`tsc --noEmit && vite build`, exit code `0`).
+- **Unit & UI Integration Tests (`npm test`):** `2` test files (`src/test/store.test.ts`, `src/test/ui.test.tsx`), `9/9` tests passed covering store persistence, task/project CRUD, undo callbacks, bulk updates, auth entry, `Ctrl+K` command palette, theme switching, Kanban filtering, and `/` global search.
+- **End-to-End Tests (`npx playwright test`):** `1/1` Chromium E2E workflow passed (`0` page errors, `0` console errors) verifying demo login, task creation, browser reload persistence, project creation, Kanban drag-and-drop, calendar, search, analytics, JSON export, theme switching, and mobile navigation.
+- **Live Deployment Verification:** Verified `https://nexus-project-management-two.vercel.app` returns HTTP `200` on `/` and nested routes (`/kanban`, `/projects/proj_core`), reloads cleanly with SPA rewrites, and renders the mobile drawer (`390x844`) with zero horizontal overflow or console errors.
 
 ---
 

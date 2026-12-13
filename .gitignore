@@ -8,6 +8,7 @@ dist
 dist-ssr
 *.local
 *.tsbuildinfo
+.vercel
 
 # Testing
 coverage
@@ -30,3 +31,5 @@ pnpm-debug.log*
 .idea
 .DS_Store
 Thumbs.db
+
+.vercel
